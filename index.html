@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid ul Adha Mubarak</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:url('bg.jpg');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+min-height:100vh;
+overflow-y:auto;
+padding:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+body::before{
+content:'';
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+.container{
+width:100%;
+max-width:430px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+border:2px solid rgba(255,215,0,0.5);
+border-radius:28px;
+padding:28px;
+box-shadow:0 0 35px rgba(255,215,0,0.4);
+text-align:center;
+color:white;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:34px;
+color:gold;
+margin-bottom:25px;
+text-shadow:0 0 10px gold;
+}
+
+.subtitle{
+font-size:15px;
+color:#ddd;
+margin-bottom:25px;
+line-height:1.7;
+}
+
+input{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:14px;
+font-size:16px;
+outline:none;
+background:white;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:18px;
+border:none;
+border-radius:14px;
+background:linear-gradient(45deg,gold,#ffcc00);
+color:black;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+#page2{
+display:none;
+}
+
+.profile{
+width:190px;
+height:190px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid gold;
+margin-bottom:25px;
+box-shadow:0 0 30px gold;
+}
+
+.name{
+font-size:32px;
+font-weight:700;
+color:gold;
+margin-bottom:18px;
+text-shadow:0 0 10px gold;
+}
+
+.wish{
+font-size:18px;
+line-height:2;
+color:#f5f5f5;
+text-align:center;
+}
+
+.music-player{
+margin-top:25px;
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:18px;
+border:1px solid rgba(255,215,0,0.4);
+}
+
+audio{
+width:100%;
+margin-top:10px;
+border-radius:10px;
+}
+
+.copy-btn{
+margin-top:15px;
+background:white;
+}
+
+.footer{
+margin-top:25px;
+font-size:14px;
+color:gold;
+letter-spacing:1px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="container" id="page1">
+
+<h1>🌙 Eid ul Adha 🌙</h1>
+
+<div class="subtitle">
+Create a beautiful Eid wish for your friends & family ✨
+</div>
+
+<input type="text" id="name" placeholder="Enter Friend Name">
+
+<input type="file" id="image" accept="image/*">
+
+<button onclick="createWish()">
+✨ Create Beautiful Wish
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="container" id="page2">
+
+<img id="profile" class="profile">
+
+<div class="name" id="showName"></div>
+
+<div class="wish">
+
+🌙 Eid ul Adha Mubarak 🌙
+
+<br><br>
+
+Allah Ta’ala apki zindagi ko
+rehmat,
+khushiyon,
+sukoon aur barkaton se bhar de 🤲✨
+
+<br><br>
+
+Aaj ka ye mubarak din
+apke liye mohabbat,
+kamyabi aur endless happiness lekar aaye ❤️
+
+<br><br>
+
+May Allah accept your sacrifices,
+forgive your sins,
+protect you from every hardship,
+and bless your heart with peace,
+success and strong Imaan forever 🤍
+
+<br><br>
+
+May every prayer you make
+bring you closer to happiness and Jannah 🌸
+
+<br><br>
+
+🐐 Eid Mubarak 🐐
+
+</div>
+
+<div class="music-player">
+
+<h3 style="color:gold;">🎵 Eid Music Player</h3>
+
+<audio controls>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<button class="copy-btn" onclick="copyLink()">
+🔗 Copy Page Link
+</button>
+
+<div class="footer">
+✨ Beautiful Eid Wishes ✨
+</div>
+
+</div>
+
+<script>
+
+function createWish(){
+
+let name = document.getElementById("name").value;
+
+let image = document.getElementById("image").files[0];
+
+if(name == "" || !image){
+
+alert("Please Enter Name And Upload Image");
+
+return;
+
+}
+
+let reader = new FileReader();
+
+reader.onload = function(e){
+
+localStorage.setItem("eidImage", e.target.result);
+
+let url =
+window.location.origin +
+window.location.pathname +
+"?name=" + encodeURIComponent(name);
+
+window.location.href = url;
+
+}
+
+reader.readAsDataURL(image);
+
+}
+
+window.onload = function(){
+
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+
+const image = localStorage.getItem("eidImage");
+
+if(name && image){
+
+document.getElementById("page1").style.display = "none";
+
+document.getElementById("page2").style.display = "block";
+
+document.getElementById("showName").innerText = name;
+
+document.getElementById("profile").src = image;
+
+}
+
+}
+
+function copyLink(){
+
+navigator.clipboard.writeText(window.location.href);
+
+alert("Link Copied ✅");
+
+}
+
+</script>
+
+</body>
+</html>
